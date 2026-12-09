@@ -125,3 +125,13 @@ test('feedback is reachable by email without a GitHub account', () => {
 test('the feedback address is not a placeholder', () => {
   assert.doesNotMatch(html, /example\.invalid/, 'replace the placeholder feedback address')
 })
+
+// The AI section quotes the Law Society, so it has to say where the quote is
+// from; and it sits in the nav so outreach can link straight to #ai.
+test('the AI section is in the nav and names its source', () => {
+  const section = html.match(/<section id="ai"[\s\S]*?<\/section>/)
+  assert.ok(section, 'no #ai section')
+  assert.match(html, /<nav aria-label="Sections">[\s\S]*?href="#ai"/)
+  assert.match(section[0], /Legal Futures, 12 January 2026/)
+  assert.match(section[0], /can still miss a name/)
+})

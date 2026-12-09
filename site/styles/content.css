@@ -419,6 +419,24 @@
   color: var(--text-2);
 }
 
+/* ---- Using AI ---- */
+
+.ai {
+  border-top: 1px solid var(--border);
+}
+
+.card .card-source {
+  margin-top: 0.75rem;
+  font-size: 0.85rem;
+  color: var(--text-2);
+}
+
+.ai-note {
+  margin: 1.5rem 0 0;
+  max-width: 44rem;
+  color: var(--text-2);
+}
+
 /* ---- Feedback ---- */
 
 .feedback {
